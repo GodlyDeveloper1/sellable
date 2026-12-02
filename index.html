@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sellable · the price you can actually get</title>
+  <meta name="description" content="Displayed market cap vs what you can actually sell. Live exit value for any Solana token, from CoinGecko on-chain data and live Solana swap quotes." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;500;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="progress"></div>
+
+  <header class="bar">
+    <a href="#top" class="mark"><span class="tag-hole"></span>SELLABLE</a>
+    <nav>
+      <a href="#scan">Scan</a>
+      <a href="#board">Reality board</a>
+      <a href="#agents">Agents</a>
+      <a href="#ledger">On-chain</a>
+    </nav>
+    <button class="wallet-btn" id="walletBtn">Connect Phantom</button>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker">Solana · live exit value</p>
+        <h1><span class="line">The price</span><span class="line">you can</span><span class="line"><em>actually</em> get.</span></h1>
+        <p class="lede">Every chart shows a market cap. Sellable shows what you'd walk away with if you sold, quoted live across every Solana DEX.</p>
+        <form class="search" id="scanForm" autocomplete="off">
+          <input id="mintInput" placeholder="Paste a Solana token mint address" spellcheck="false" />
+          <button type="submit">Scan</button>
+        </form>
+        <p class="try">Try: <button class="chip" data-mint="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</button><span id="tryChips"></span></p>
+      </div>
+
+      <div class="pricetag" id="heroTag" aria-live="polite">
+        <div class="pt-string"></div>
+        <div class="pt-body">
+          <div class="pt-hole"></div>
+          <p class="pt-sym" id="heroSym">BONK</p>
+          <p class="pt-label">Displayed</p>
+          <p class="pt-shown"><span id="heroShown">$190,068,009</span><i class="strike"></i></p>
+          <p class="pt-label blue">Actually sellable</p>
+          <p class="pt-real" id="heroReal">$130,445</p>
+          <p class="pt-ratio"><b id="heroRatio">0.07%</b> of the number you were shown</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"><span>Loading what's actually sellable on Solana…</span></div></div>
+
+    <!-- SCAN RESULT -->
+    <section id="scan" class="scan">
+      <div class="section-head reveal">
+        <span class="num">01</span>
+        <h2>Token check</h2>
+        <p>Paste a mint above. We pull CoinGecko's pools, trades and token info, then ask Jupiter what a real sale would return right now.</p>
+      </div>
+      <div id="result" class="bento empty">
+        <div class="placeholder reveal">
+          <p>No token scanned yet.</p>
+          <p class="dim">Pick one from the reality board below, or paste any Solana mint.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REALITY BOARD -->
+    <section id="board" class="board">
+      <div class="section-head reveal">
+        <span class="num">02</span>
+        <h2>Reality board</h2>
+        <p>Today's trending Solana tokens on CoinGecko. The black bar is what's displayed. The colour bar is what's sellable.</p>
+      </div>
+      <div class="board-total reveal" id="boardTotal"></div>
+      <ol class="rows" id="boardRows"><li class="loading">Quoting every token live… <span class="dots"></span></li></ol>
+      <div class="board-actions reveal">
+        <button class="ghost" id="stampBoard" disabled>Stamp this board on Solana</button>
+        <span class="fee">One Memo transaction · 0.000005 SOL</span>
+      </div>
+    </section>
+
+    <!-- HOW -->
+    <section class="how" id="how">
+      <div class="how-sticky">
+        <div class="how-num" id="howNum">01</div>
+        <div class="how-steps">
+          <article class="step" data-step="01" data-color="yellow">
+            <h3>Read the shelf price</h3>
+            <p>CoinGecko's on-chain API gives the displayed price, market cap, every pool, its reserves, recent trades and token security data.</p>
+          </article>
+          <article class="step" data-step="02" data-color="blue">
+            <h3>Try to sell it</h3>
+            <p>We ask Jupiter, which routes across every Solana DEX, what you'd receive for $100, $1k, $10k, $100k, $1M, and the whole supply. No model. Real quotes.</p>
+          </article>
+          <article class="step" data-step="03" data-color="red">
+            <h3>Catch the tricks</h3>
+            <p>Round-trip and robotic trades in the pool's recent history, copycat tokens with the same ticker, freeze and mint authority, honeypot flags.</p>
+          </article>
+          <article class="step" data-step="04" data-color="ink">
+            <h3>Write it on Solana</h3>
+            <p>Verdicts are recorded on mainnet with the Memo program, so any wallet, app or agent can read them without trusting this website.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- AGENTS -->
+    <section id="agents" class="agents">
+      <div class="section-head reveal">
+        <span class="num">03</span>
+        <h2>Agents ask first</h2>
+        <p>Trading agents connect over MCP and call <code>check_sellable</code> before they buy.</p>
+      </div>
+      <div class="agent-grid">
+        <div class="term reveal">
+          <div class="term-top"><i></i><i></i><i></i></div>
+<pre id="mcpCmd">claude mcp add --transport http sellable https://YOUR-APP.vercel.app/api/mcp</pre>
+          <button class="copy" data-copy="mcpCmd">Copy</button>
+        </div>
+        <ul class="tools reveal">
+          <li><b>check_sellable</b><span>Full verdict, exit ladder, risks, on-chain record</span></li>
+          <li><b>max_safe_size</b><span>Biggest position you can exit losing ≤ N%</span></li>
+          <li><b>trending_reality_check</b><span>Shown vs sellable for what's trending now</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- LEDGER -->
+    <section id="ledger" class="ledger">
+      <div class="section-head reveal">
+        <span class="num">04</span>
+        <h2>On-chain verdicts</h2>
+        <p>Read straight from Solana mainnet. Publisher: <code id="publisherAddr">not set</code></p>
+      </div>
+      <ol class="ledger-list" id="ledgerList"><li class="dim">Loading from Solana…</li></ol>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="big">SELLABLE</p>
+    <p>Market data provided by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko</a>. Swap quotes by <a href="https://jup.ag" target="_blank" rel="noopener">Jupiter</a>. Verdicts written to Solana with the Memo program.</p>
+    <p class="dim">Not financial advice. Quotes are live estimates and change every block.</p>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
