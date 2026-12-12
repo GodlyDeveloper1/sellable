@@ -57,11 +57,9 @@ export async function initBoard() {
   draw('trending');
   const btn = $('#stampBoard');
   btn.disabled = false;
-  btn.onclick = () => stamp(b.tokens.map((t) => ({
-    ...t,
-    grade: t.sellable_ratio < 0.01 ? 'TRAP' : t.sellable_ratio < 0.05 ? 'THIN' : 'SELLABLE',
-    score: Math.round(Math.min(100, t.sellable_ratio * 400)),
-    exit_depth_usd: 0,
-    checked_at: b.generated_at,
-  })), $('#stampOut'));
+  // Board stamps carry a quick score (realisation only); grade uses the same cut-offs as a full check.
+  btn.onclick = () => stamp(b.tokens.map((t) => {
+    const score = Math.round(Math.min(100, t.sellable_ratio * 400));
+    return { ...t, score, grade: score >= 65 ? 'SELLABLE' : score >= 35 ? 'THIN' : 'TRAP', exit_depth_usd: 0, checked_at: b.generated_at };
+  }), $('#stampOut'));
 }
