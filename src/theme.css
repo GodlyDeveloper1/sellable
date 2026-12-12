@@ -268,3 +268,18 @@ h1 em, .h2 em { background: none; color: var(--acc); font-weight: 700; padding: 
 .lost .code s { text-decoration-color: var(--red); }
 
 @media (prefers-reduced-motion: reduce) { .hero-visual .pricetag { animation: none; } }
+
+/* ---------- page transition: a window blind ----------
+   Three slats (green, black, green) hang from the top. The bottom rail rises as the blind
+   rolls up on page load, and drops back down when you leave the page. */
+.curtain { display: block; grid-template-columns: none; position: fixed; left: 0; right: 0; top: 0; height: 100vh; overflow: hidden; z-index: 90; pointer-events: none; animation: blindUp .85s cubic-bezier(.7, 0, .2, 1) .12s forwards; }
+.curtain i { display: block; height: calc((100vh - 22px) / 3); animation: none; transform: none; border-bottom: 1px solid rgba(0, 0, 0, .45); box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .12); }
+.curtain i, .curtain i:nth-child(3) { background: var(--acc); }
+.curtain i:nth-child(2) { background: var(--bg); border-bottom-color: rgba(236, 240, 228, .06); box-shadow: inset 0 -6px 0 rgba(255, 255, 255, .03); }
+.curtain .rail { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: #070806; border-top: 1px solid var(--hair2); }
+.curtain .rail::before { content: ''; position: absolute; left: 50%; top: 6px; width: 64px; height: 8px; margin-left: -32px; border-radius: 999px; background: var(--acc); }
+.curtain .rail::after { content: ''; position: absolute; left: 12%; right: 12%; top: 10px; height: 1px; background: var(--hair2); z-index: -1; }
+@keyframes blindUp { from { height: 100vh; } to { height: 0; } }
+.curtain.out { height: 0; animation: blindDown .5s cubic-bezier(.7, 0, .2, 1) forwards; }
+.curtain.out i { animation: none; transform: none; }
+@keyframes blindDown { from { height: 0; } to { height: 100vh; } }

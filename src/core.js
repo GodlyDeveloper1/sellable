@@ -107,7 +107,7 @@ function shell() {
     if (url.pathname === location.pathname) return;
     e.preventDefault();
     $('.curtain').classList.add('out');
-    setTimeout(() => (location.href = url.href), 380);
+    setTimeout(() => (location.href = url.href), 480);
   });
   addEventListener('pageshow', (e) => e.persisted && $('.curtain').classList.remove('out'));
 
