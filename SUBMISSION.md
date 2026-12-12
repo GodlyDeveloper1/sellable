@@ -49,7 +49,7 @@ For AI agents: https://sellable-lovat.vercel.app/agents
 MCP endpoint: https://sellable-lovat.vercel.app/api/mcp
 Agent skill file: https://sellable-lovat.vercel.app/agents.md
 GitHub: https://github.com/GodlyDeveloper1/sellable
-Demo video: (add link)
+Demo video: https://youtu.be/AHbQ4behiQ4
 X: https://x.com/DiagurenDev
 
 TEAM

@@ -13,7 +13,7 @@ Every chart shows a market cap. For most long-tail Solana tokens that number can
 - **On Solana**: verdicts are written to mainnet with the Memo program and read back from chain.
 - **For agents**: an MCP server so trading agents call `check_sellable` before they buy.
 
-> **Live app: https://sellable-lovat.vercel.app** · Demo video: `<link>`
+> **Live app: https://sellable-lovat.vercel.app** · Demo video: https://youtu.be/AHbQ4behiQ4
 
 ## The site
 
