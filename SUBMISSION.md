@@ -40,14 +40,14 @@ All market data comes from the CoinGecko on-chain API on the Solana network. The
 CoinGecko supplies the displayed number and the context; Jupiter supplies the real sale quote; the gap between them is the product.
 
 LINKS
-Live app: __LIVE__
-Check a token: __LIVE__/check
-Reality board: __LIVE__/board
-Methodology: __LIVE__/methodology
-On-chain proof: __LIVE__/proof
-For AI agents: __LIVE__/agents
-MCP endpoint: __LIVE__/api/mcp
-Agent skill file: __LIVE__/agents.md
+Live app: https://sellable-lovat.vercel.app
+Check a token: https://sellable-lovat.vercel.app/check
+Reality board: https://sellable-lovat.vercel.app/board
+Methodology: https://sellable-lovat.vercel.app/methodology
+On-chain proof: https://sellable-lovat.vercel.app/proof
+For AI agents: https://sellable-lovat.vercel.app/agents
+MCP endpoint: https://sellable-lovat.vercel.app/api/mcp
+Agent skill file: https://sellable-lovat.vercel.app/agents.md
 GitHub: https://github.com/GodlyDeveloper1/sellable
 Demo video: (add link)
 X: https://x.com/DiagurenDev

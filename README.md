@@ -13,7 +13,7 @@ Every chart shows a market cap. For most long-tail Solana tokens that number can
 - **On Solana**: verdicts are written to mainnet with the Memo program and read back from chain.
 - **For agents**: an MCP server so trading agents call `check_sellable` before they buy.
 
-> **Live app: __LIVE__** · Demo video: `<link>`
+> **Live app: https://sellable-lovat.vercel.app** · Demo video: `<link>`
 
 ## The site
 
@@ -21,16 +21,16 @@ A launch-ready product site, not a one-page demo. Shared nav and footer on every
 
 | Page | What it's for |
 |---|---|
-| [Home](__LIVE__) | The problem story (horizontal scroll), live stats, reality board teaser |
-| [Check a token](__LIVE__/check) | The scanner: full verdict for any mint |
-| [Reality board](__LIVE__/board) | Trending Solana tokens, displayed vs sellable, stamp the board on Solana |
-| [For traders](__LIVE__/traders) | Sizing positions under exit depth |
-| [For token teams & launchpads](__LIVE__/teams) | How a project proves its liquidity is real + live on-chain badge |
-| [For AI agents](__LIVE__/agents) | MCP setup, [/agents.md](__LIVE__/agents.md) skill file, [/llms.txt](__LIVE__/llms.txt) |
-| [Pricing](__LIVE__/pricing) | Free for people; Pro API and partner plans |
-| [Methodology](__LIVE__/methodology) | Every formula and its limits |
-| [Proof](__LIVE__/proof) | Verdicts read back from Solana mainnet, with tx links and live counters |
-| [FAQ](__LIVE__/faq) · [About](__LIVE__/about) · [Contact](__LIVE__/contact) · [Terms](__LIVE__/terms) · [Privacy](__LIVE__/privacy) | |
+| [Home](https://sellable-lovat.vercel.app) | The problem story (horizontal scroll), live stats, reality board teaser |
+| [Check a token](https://sellable-lovat.vercel.app/check) | The scanner: full verdict for any mint |
+| [Reality board](https://sellable-lovat.vercel.app/board) | Trending Solana tokens, displayed vs sellable, stamp the board on Solana |
+| [For traders](https://sellable-lovat.vercel.app/traders) | Sizing positions under exit depth |
+| [For token teams & launchpads](https://sellable-lovat.vercel.app/teams) | How a project proves its liquidity is real + live on-chain badge |
+| [For AI agents](https://sellable-lovat.vercel.app/agents) | MCP setup, [/agents.md](https://sellable-lovat.vercel.app/agents.md) skill file, [/llms.txt](https://sellable-lovat.vercel.app/llms.txt) |
+| [Pricing](https://sellable-lovat.vercel.app/pricing) | Free for people; Pro API and partner plans |
+| [Methodology](https://sellable-lovat.vercel.app/methodology) | Every formula and its limits |
+| [Proof](https://sellable-lovat.vercel.app/proof) | Verdicts read back from Solana mainnet, with tx links and live counters |
+| [FAQ](https://sellable-lovat.vercel.app/faq) · [About](https://sellable-lovat.vercel.app/about) · [Contact](https://sellable-lovat.vercel.app/contact) · [Terms](https://sellable-lovat.vercel.app/terms) · [Privacy](https://sellable-lovat.vercel.app/privacy) | |
 
 ## Screenshots
 
@@ -66,7 +66,7 @@ Plan switching is one setting: `COINGECKO_PLAN=demo` uses `api.coingecko.com` wi
 ## For AI agents (MCP)
 
 ```bash
-claude mcp add --transport http sellable __LIVE__/api/mcp
+claude mcp add --transport http sellable https://sellable-lovat.vercel.app/api/mcp
 ```
 
 Tools: `check_sellable(mint)`, `max_safe_size(mint, max_loss_pct)`, `trending_reality_check(limit)`.
