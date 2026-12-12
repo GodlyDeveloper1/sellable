@@ -16,6 +16,16 @@ export const WALLETS = [
 
 let active = null; // { id, provider, address }
 
+// Installed wallets announce themselves (with their own icon) over the Wallet Standard events.
+// Using those icons avoids hotlinking logos from wallet websites, which some block.
+export const standardIcons = {};
+try {
+  const api = { register: (...ws) => { ws.forEach((w) => w?.name && (standardIcons[w.name.toLowerCase()] = w.icon)); return () => {}; } };
+  window.addEventListener('wallet-standard:register-wallet', ({ detail }) => { try { detail(api); } catch {} });
+  window.dispatchEvent(new CustomEvent('wallet-standard:app-ready', { detail: api }));
+} catch {}
+export const iconFor = (w) => standardIcons[w.id] || w.icon;
+
 export const connected = () => active;
 
 export async function connect(id) {

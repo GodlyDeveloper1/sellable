@@ -166,7 +166,7 @@ export function openPicker() {
     const box = $('#picker');
     $('#pickerList').innerHTML = m.WALLETS.map((w) => {
       const ok = !!w.get();
-      return `<li><button data-w="${w.id}"><img src="${w.icon}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">${w.name}<span class="st ${ok ? 'ok' : ''}">${ok ? 'Detected' : 'Install'}</span></button></li>`;
+      return `<li><button data-w="${w.id}"><span class="wicon" data-l="${w.name[0]}"><img src="${m.iconFor(w)}" alt="" onerror="this.remove()"></span>${w.name}<span class="st ${ok ? 'ok' : ''}">${ok ? 'Detected' : 'Install'}</span></button></li>`;
     }).join('') + (m.connected() ? `<li><button data-w="__off">Disconnect ${esc(m.connected().name)}</button></li>` : '');
     box.hidden = false;
     const close = (err) => { box.hidden = true; box.onclick = null; err ? reject(err) : null; };
