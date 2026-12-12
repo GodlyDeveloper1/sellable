@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!--@head-->
+  <title>Watchlist · Sellable</title>
+  <meta name="description" content="Tokens you're watching, re-quoted live: sellable value, % kept and exit depth, with the change since your last visit." />
+  <meta property="og:title" content="Watchlist · Sellable" />
+  <meta property="og:description" content="Watch what your tokens could actually sell for." />
+  <meta property="og:url" content="%SITE%/watchlist" />
+  <link rel="canonical" href="%SITE%/watchlist" />
+</head>
+<body data-page="watchlist" data-shell="app">
+  <!--@nav-->
+  <main id="main">
+    <section class="page-hero">
+      <p class="kicker">Watchlist · saved in this browser</p>
+      <h1>Keep an eye on the <b>exit</b>.</h1>
+      <p class="lede">Every token you save is re-quoted on each visit, so you can see if the way out is getting wider or narrower.</p>
+    </section>
+    <section class="block">
+      <form class="add-row" id="watchForm" autocomplete="off">
+        <div class="search"><input id="watchMint" placeholder="Paste a token mint to watch" spellcheck="false" aria-label="Token mint address" /><button type="submit">Add</button></div>
+      </form>
+      <div id="watchOut"></div>
+    </section>
+  </main>
+  <!--@foot-->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

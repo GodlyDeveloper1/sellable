@@ -1,5 +1,6 @@
 // Token check: scan a mint and render the verdict bento.
 import { $, $$, esc, usd, full, pct, api, countUp, solscan, stamp } from './core.js';
+import { starBtn } from './watch.js';
 
 const gradeTone = { SELLABLE: 't-blue', THIN: 't-yellow', TRAP: 't-red' };
 
@@ -97,7 +98,7 @@ export function render(v) {
     <h4>Record this verdict on Solana mainnet</h4>
     ${oc ? `<p class="sub">Last recorded: <b>${oc.grade} ${oc.score}/100</b> on ${new Date(oc.checked_at).toLocaleString()} · <a href="${solscan(oc.signature)}" target="_blank" rel="noopener">view tx</a></p>` : '<p class="sub">Not recorded yet.</p>'}
     <p class="sub">Writes one Memo with the grade, score, displayed and sellable value. Signed in your wallet. Cost: <b>0.000005 SOL</b>.</p>
-    <p style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="stampOne">Stamp on Solana</button><a class="ghost" style="background:transparent;color:inherit;border-color:currentColor" href="/api/badge?mint=${esc(v.mint)}" target="_blank" rel="noopener">Badge</a></p>
+    <p style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="stampOne">Stamp on Solana</button><a class="ghost" style="background:transparent;color:inherit;border-color:currentColor" href="/api/badge?mint=${esc(v.mint)}" target="_blank" rel="noopener">Badge</a>${starBtn(v)}</p>
     <span class="sig" id="stampOut"></span>
   </div>`);
 
