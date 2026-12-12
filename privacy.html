@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!--@head-->
+  <title>Privacy · Sellable</title>
+  <meta name="description" content="What Sellable collects (very little) and why." />
+  <meta property="og:title" content="Privacy · Sellable" />
+  <meta property="og:description" content="What Sellable collects (very little) and why." />
+  <meta property="og:url" content="%SITE%/privacy" />
+  <link rel="canonical" href="%SITE%/privacy" />
+</head>
+<body data-page="privacy">
+  <!--@nav-->
+  <main id="main">
+    <section class="page-hero b">
+      <p class="kicker">Privacy · updated 12 December 2026</p>
+      <h1>Very little <b>data</b>.</h1>
+    </section>
+    <section class="block">
+      <div class="prose">
+        <p>Sellable is built to work without accounts.</p>
+        <h2>What we don't collect</h2>
+        <p>No sign-up, no email, no tracking cookies, no advertising pixels. We never see or store private keys or seed phrases.</p>
+        <h2>What passes through</h2>
+        <ul><li><b>Token mints you check</b> are sent to our API and on to CoinGecko and Jupiter to fetch data and quotes.</li><li><b>Your wallet address</b> is only used in your browser to build the Memo transaction you choose to sign. Anything you write on Solana is public by nature.</li><li><b>Server logs</b> kept by our host (Vercel) may include IP address and request path for security and debugging, for a limited time.</li></ul>
+        <h2>Stored in your browser</h2>
+        <p>We remember which wallet you last connected (in localStorage) so the picker can reconnect quietly. Clear it anytime from your browser.</p>
+        <h2>Third parties</h2>
+        <p>CoinGecko (market data), Jupiter (quotes), Solana RPC providers, Google Fonts and Vercel (hosting) process requests under their own policies.</p>
+        <h2>Contact</h2>
+        <p>Diaguren Labs, Lagos, Nigeria · <a href="mailto:godlydeveloper1@gmail.com">godlydeveloper1@gmail.com</a></p>
+      </div>
+    </section>
+  </main>
+  <!--@foot-->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
