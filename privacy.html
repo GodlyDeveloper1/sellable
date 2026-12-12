@@ -25,7 +25,7 @@
         <h2>What passes through</h2>
         <ul><li><b>Token mints you check</b> are sent to our API and on to CoinGecko and Jupiter to fetch data and quotes.</li><li><b>Your wallet address</b> is only used in your browser to build the Memo transaction you choose to sign. Anything you write on Solana is public by nature.</li><li><b>Server logs</b> kept by our host (Vercel) may include IP address and request path for security and debugging, for a limited time.</li></ul>
         <h2>The dashboard</h2>
-        <p>When you connect a wallet or paste an address, your browser reads its token balances directly from public Solana RPC. Only the token mints and amounts are sent to our server to be priced; the address itself is never sent to us, stored or logged. Viewing needs no signature.</p>
+        <p>When you connect a wallet or paste an address, it's sent once in the body of a request so our server can read that wallet's public token balances from a Solana RPC node. It is not stored, logged or put in any URL, and the response is never cached. Viewing needs no signature.</p>
         <h2>Stored in your browser</h2>
         <p>We remember which wallet you last connected and your watchlist (in localStorage), so the picker can reconnect quietly and the watchlist can show changes since your last visit. Clear it anytime from your browser.</p>
         <h2>Third parties</h2>

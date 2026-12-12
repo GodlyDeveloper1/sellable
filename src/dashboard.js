@@ -1,10 +1,8 @@
 // Dashboard: what a wallet's tokens show vs what they'd actually sell for.
-// Balances are read in the browser from public Solana RPC. Only { mint, amount, decimals } go to
-// our API for pricing, so the address itself never reaches the Sellable server.
-import { $, $$, esc, usd, pct, api, CONFIG, configReady, toast, stamp, short } from './core.js';
+// Balances are read through /api/balances (address in the POST body, used once, never stored or logged).
+import { $, $$, esc, usd, pct, api, toast, stamp, short } from './core.js';
 import { starBtn } from './watch.js';
 
-const PROGRAMS = ['TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA', 'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb'];
 const isAddr = (s) => /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(s);
 const qty = (n) => n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'K' : n.toLocaleString(undefined, { maximumFractionDigits: n < 1 ? 6 : 2 });
 const money = (n) => (n == null ? '—' : n < 1 ? '$' + n.toFixed(2) : usd(n));
@@ -29,26 +27,11 @@ function showLoading(step) {
     ${'<div class="skrow" style="margin-bottom:10px"></div>'.repeat(4)}`;
 }
 
-async function rpc(method, params) {
-  await configReady;
-  const r = await fetch(CONFIG.rpc, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
-  const j = await r.json();
-  if (j.error) throw new Error(j.error.message);
-  return j.result;
-}
-
 async function readBalances(owner) {
-  const res = await Promise.all(PROGRAMS.map((p) => rpc('getTokenAccountsByOwner', [owner, { programId: p }, { encoding: 'jsonParsed', commitment: 'confirmed' }])));
-  const m = new Map(), frozen = new Set();
-  for (const r of res) for (const acc of r.value) {
-    const i = acc.account.data.parsed.info;
-    const amt = BigInt(i.tokenAmount.amount);
-    if (amt === 0n) continue;
-    if (i.state === 'frozen') frozen.add(i.mint);
-    const prev = m.get(i.mint);
-    m.set(i.mint, { mint: i.mint, amount: (prev ? BigInt(prev.amount) : 0n) + amt, decimals: i.tokenAmount.decimals });
-  }
-  return { holdings: [...m.values()].map((h) => ({ ...h, amount: h.amount.toString() })), frozen };
+  const r = await fetch('/api/balances', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ owner }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || 'Could not read balances');
+  return { holdings: j.holdings, frozen: new Set(j.frozen || []) };
 }
 
 async function load(owner, source) {
