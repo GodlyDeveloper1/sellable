@@ -82,7 +82,7 @@ function render(d) {
       <div class="sum-actions"><button class="btn sm" id="shareBtn">Share my reality</button><button class="ghost sm" data-refresh>Refresh quotes</button></div>
     </div>
     <div class="risks">
-      <div class="risk" id="rFreeze"><span class="n"><i class="sk" style="width:30px"></i></span><span>Can be frozen${d.frozen.size ? ` · ${d.frozen.size} frozen now` : ''}</span></div>
+      <div class="risk" id="rFreeze"><span class="n"><i class="sk" style="width:30px"></i></span><span>Can be frozen${d.frozen.size ? ` · ${d.frozen.size} of this wallet's accounts already frozen` : ''}</span></div>
       <div class="risk" id="rMint"><span class="n"><i class="sk" style="width:30px"></i></span><span>Mintable (supply can grow)</span></div>
       <div class="risk" id="rWash"><span class="n"><i class="sk" style="width:30px"></i></span><span>Mostly fake volume</span></div>
       <div class="risk" id="rHoney"><span class="n"><i class="sk" style="width:30px"></i></span><span>Honeypot flagged</span></div>
