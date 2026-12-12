@@ -103,7 +103,7 @@ export function mount(el, { mode = 'hero' } = {}) {
     pulse *= 0.94;
     shell.scale.setScalar(1 + pulse * 0.25);
     shell.material.opacity = 0.9 - pulse * 0.6;
-    rig.position.x = hero ? 1.0 : 0;
+    rig.position.x = hero && camera.aspect > 1.15 ? 1.0 : hero ? 0.5 : 0;
     renderer.render(scene, camera);
   };
   const loop = () => { requestAnimationFrame(loop); if (visible) frame(); };
