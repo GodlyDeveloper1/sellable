@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!--@head-->
+  <title>Reality board · Sellable</title>
+  <meta name="description" content="Today's trending Solana tokens on CoinGecko: displayed value vs what is actually sellable, quoted live." />
+  <meta property="og:title" content="Reality board · Sellable" />
+  <meta property="og:description" content="Trending Solana tokens: $X displayed, $Y actually sellable." />
+  <meta property="og:url" content="%SITE%/board" />
+  <link rel="canonical" href="%SITE%/board" />
+</head>
+<body data-page="board">
+  <!--@nav-->
+  <main id="main">
+    <section class="page-hero k">
+      <p class="kicker"><span class="live-dot"></span>Live · updated <span id="boardTime">now</span></p>
+      <h1>The reality <b>board</b>.</h1>
+      <p class="lede">Today's trending Solana tokens on CoinGecko, each quoted for a real sale across every DEX.</p>
+      <div class="hero-shape sq"></div>
+    </section>
+    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Loading…</span></div></div>
+    <section class="board">
+      <div class="board-total reveal" id="boardTotal"></div>
+      <div class="board-ctrl" role="group" aria-label="Sort">
+        <button data-sort="trending" aria-pressed="true">Trending order</button>
+        <button data-sort="worst" aria-pressed="false">Least real first</button>
+        <button data-sort="displayed" aria-pressed="false">Biggest displayed</button>
+      </div>
+      <ol class="rows" id="boardRows"><li class="loading">Quoting every token live… <span class="dots"></span></li></ol>
+      <div class="board-actions reveal">
+        <button class="btn" id="stampBoard" disabled>Stamp this board on Solana</button>
+        <span class="fee">One Memo transaction for up to 10 tokens · 0.000005 SOL</span>
+        <span class="sig" id="stampOut"></span>
+      </div>
+    </section>
+    <section class="block">
+      <div class="cards">
+        <div class="card reveal"><span class="lab">Black bar</span><h3>Displayed</h3><p>Market cap (or FDV when no cap is reported) from CoinGecko.</p></div>
+        <div class="card b reveal"><span class="lab">Blue bar</span><h3>Sellable</h3><p>Best live Jupiter exit for the supply.</p></div>
+        <div class="card r reveal"><span class="lab">Red bar</span><h3>Under 1%</h3><p>Less than 1% of the displayed value can be sold.</p></div>
+      </div>
+    </section>
+  </main>
+  <!--@foot-->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

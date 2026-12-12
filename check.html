@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!--@head-->
+  <title>Check a token · Sellable</title>
+  <meta name="description" content="Paste any Solana mint. See displayed market cap vs Sellable Market Cap, the live exit ladder, exit depth, fake volume, copycats and token controls." />
+  <meta property="og:title" content="Check a token · Sellable" />
+  <meta property="og:description" content="What would you actually get if you sold? Live, for any Solana token." />
+  <meta property="og:url" content="%SITE%/check" />
+  <link rel="canonical" href="%SITE%/check" />
+</head>
+<body data-page="check">
+  <!--@nav-->
+  <main id="main">
+    <section class="page-hero check-hero">
+      <p class="kicker">Token check</p>
+      <h1>What would you <b>actually</b> get?</h1>
+      <form class="search" id="scanForm" autocomplete="off">
+        <input id="mintInput" placeholder="Paste a Solana token mint address" spellcheck="false" aria-label="Solana token mint address" />
+        <button type="submit">Check</button>
+      </form>
+      <p class="try">Try: <button class="chip" data-mint="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</button><span id="tryChips" style="display:contents"></span></p>
+      <div class="legend"><span><i style="background:var(--blue)"></i>SELLABLE ≥ 65</span><span><i style="background:var(--yellow)"></i>THIN 35–64</span><span><i style="background:var(--red)"></i>TRAP &lt; 35</span></div>
+    </section>
+    <section id="scan" class="scan">
+      <div id="result" class="bento empty">
+        <div class="placeholder reveal">
+          <p>No token checked yet.</p>
+          <p class="dim">Paste a mint above, pick one from the <a href="/board">reality board</a>, or try BONK.</p>
+        </div>
+      </div>
+    </section>
+    <section class="block y">
+      <div class="section-head reveal"><span class="num">?</span><h2>Reading a verdict</h2></div>
+      <div class="cards">
+        <div class="card reveal"><span class="lab">Sellable market cap</span><h3>The honest cap</h3><p>The best live exit for the whole supply across every Solana DEX.</p></div>
+        <div class="card reveal"><span class="lab">Exit depth</span><h3>Your size limit</h3><p>The biggest single sale that loses no more than 10%.</p></div>
+        <div class="card reveal"><span class="lab">Fake volume</span><h3>Real demand?</h3><p>Share of recent volume from wallets on both sides or robotic repeat sizes.</p></div>
+        <div class="card reveal"><span class="lab">Same-name check</span><h3>Real or copy</h3><p>Every token sharing the ticker, ranked by listing and liquidity.</p></div>
+      </div>
+      <div class="cta-row reveal"><a class="btn arrow" href="/methodology">Full methodology</a></div>
+    </section>
+  </main>
+  <!--@foot-->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
