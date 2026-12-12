@@ -22,6 +22,8 @@ A launch-ready product site, not a one-page demo. Shared nav and footer on every
 | Page | What it's for |
 |---|---|
 | [Home](https://sellable-lovat.vercel.app) | The problem story (horizontal scroll), live stats, reality board teaser |
+| [Dashboard](https://sellable-lovat.vercel.app/dashboard) | Connect any Solana wallet (or paste an address, read-only): every token's displayed value vs what its exact balance would sell for, % kept, exit depth, fake volume, token controls, sorted by biggest gap; stamp a verdict; share-card image |
+| [Watchlist](https://sellable-lovat.vercel.app/watchlist) | Saved tokens (this browser only), re-quoted each visit with the change since last time |
 | [Check a token](https://sellable-lovat.vercel.app/check) | The scanner: full verdict for any mint |
 | [Reality board](https://sellable-lovat.vercel.app/board) | Trending Solana tokens, displayed vs sellable, stamp the board on Solana |
 | [For traders](https://sellable-lovat.vercel.app/traders) | Sizing positions under exit depth |

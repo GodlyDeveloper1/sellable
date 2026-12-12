@@ -20,6 +20,8 @@
 
 ## Product
 
+- [Dashboard](%SITE%/dashboard): connect a Solana wallet or paste an address (read-only) to see displayed vs sellable value for every holding
+- [Watchlist](%SITE%/watchlist)
 - [Check a token](%SITE%/check)
 - [Reality board](%SITE%/board)
 - [For traders](%SITE%/traders)
