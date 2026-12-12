@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!--@head-->
+  <title>For AI agents · Sellable</title>
+  <meta name="description" content="Connect your trading agent to Sellable over MCP. Tools: check_sellable, max_safe_size, trending_reality_check. Plus /agents.md and /llms.txt." />
+  <meta property="og:title" content="For AI agents · Sellable" />
+  <meta property="og:description" content="Agents call check_sellable before they buy any Solana token." />
+  <meta property="og:url" content="%SITE%/agents" />
+  <link rel="canonical" href="%SITE%/agents" />
+</head>
+<body data-page="agents">
+  <!--@nav-->
+  <main id="main">
+    <section class="page-hero k">
+      <p class="kicker">For AI agents</p>
+      <h1>Agents <b>ask first</b>.</h1>
+      <p class="lede">A trading agent sees a trending token and a big market cap. Before it buys, it calls <code style="background:var(--yellow);color:var(--ink);padding:1px 6px">check_sellable</code> and learns what it could actually sell for.</p>
+      <div class="hero-shape"></div>
+    </section>
+
+    <section class="block">
+      <div class="section-head reveal"><span class="num">01</span><h2>Connect over MCP</h2><p>Stateless Streamable HTTP. No key needed for fair use.</p></div>
+      <div class="tabs reveal" id="mcpTabs" role="tablist">
+        <button data-tab="claude" aria-selected="true">Claude Code</button>
+        <button data-tab="cursor" aria-selected="false">Cursor / JSON config</button>
+        <button data-tab="raw" aria-selected="false">Raw JSON-RPC</button>
+      </div>
+      <div class="termpanel codebox tabpanel reveal" data-tabs="mcpTabs" data-tab="claude"><div class="th"><span>terminal</span><b>bash</b></div><pre id="c1" data-origin>claude mcp add --transport http sellable %ORIGIN%/api/mcp</pre><button class="copy" data-copy="c1">Copy</button></div>
+      <div class="termpanel codebox tabpanel" data-tabs="mcpTabs" data-tab="cursor" hidden><div class="th"><span>~/.cursor/mcp.json</span><b>json</b></div><pre id="c2" data-origin>{
+  "mcpServers": {
+    "sellable": { "url": "%ORIGIN%/api/mcp" }
+  }
+}</pre><button class="copy" data-copy="c2">Copy</button></div>
+      <div class="termpanel codebox tabpanel" data-tabs="mcpTabs" data-tab="raw" hidden><div class="th"><span>terminal</span><b>curl</b></div><pre id="c3" data-origin>curl -s %ORIGIN%/api/mcp -H 'content-type: application/json' -d '{
+  "jsonrpc":"2.0","id":1,"method":"tools/call",
+  "params":{"name":"check_sellable","arguments":{"mint":"DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"}}
+}'</pre><button class="copy" data-copy="c3">Copy</button></div>
+    </section>
+
+    <section class="block b">
+      <div class="section-head reveal"><span class="num">02</span><h2>Tools</h2></div>
+      <div class="cards">
+        <div class="card reveal"><span class="lab">mint</span><h3>check_sellable</h3><p>Full verdict: displayed vs Sellable Market Cap, exit ladder, exit depth, fake volume, copycats, token controls, 0–100 score, grade, and the latest verdict on Solana mainnet.</p></div>
+        <div class="card y reveal"><span class="lab">mint, max_loss_pct</span><h3>max_safe_size</h3><p>The largest USD position you could exit in one sale losing at most N% (default 10).</p></div>
+        <div class="card r reveal"><span class="lab">limit</span><h3>trending_reality_check</h3><p>Today's trending Solana tokens on CoinGecko, each with displayed vs sellable value.</p></div>
+      </div>
+    </section>
+
+    <section class="block y">
+      <div class="section-head reveal"><span class="num">03</span><h2>Files for agents</h2><p>Plain text an agent can read without a browser.</p></div>
+      <div class="cards">
+        <a class="card reveal" href="/agents.md" style="text-decoration:none"><span class="lab">Skill file</span><h3>/agents.md</h3><p>When to call Sellable, how to read a verdict, and the rules an agent should follow before buying.</p><span class="go arrow" style="font-weight:900;font-size:13px">Open</span></a>
+        <a class="card k reveal" href="/llms.txt" style="text-decoration:none"><span class="lab">Index</span><h3>/llms.txt</h3><p>Site map and endpoints in the llms.txt format.</p><span class="go arrow" style="font-weight:900;font-size:13px">Open</span></a>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="section-head reveal"><span class="num">04</span><h2>REST</h2></div>
+      <div class="termpanel reveal"><div class="th"><span>endpoints</span><b>GET</b></div><pre data-origin><span class="c">GET</span> %ORIGIN%/api/scan?mint=&lt;mint&gt;        <span class="k"># full verdict</span>
+<span class="c">GET</span> %ORIGIN%/api/trending                 <span class="k"># reality board</span>
+<span class="c">GET</span> %ORIGIN%/api/verdicts?mint=&lt;mint&gt;    <span class="k"># verdicts read from Solana</span>
+<span class="c">GET</span> %ORIGIN%/api/badge?mint=&lt;mint&gt;       <span class="k"># SVG badge</span>
+<span class="c">POST</span> %ORIGIN%/api/mcp                     <span class="k"># MCP JSON-RPC</span></pre></div>
+      <p class="reveal" style="margin-top:18px;font-weight:600">Rule for agents: <b>never buy a position larger than half the exit depth, and never buy a TRAP.</b></p>
+    </section>
+  </main>
+  <!--@foot-->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

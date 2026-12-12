@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!--@head-->
+  <title>For token teams &amp; launchpads · Sellable</title>
+  <meta name="description" content="Prove your token's liquidity is real: a public verdict on Solana mainnet and a live badge anyone can verify." />
+  <meta property="og:title" content="For token teams & launchpads · Sellable" />
+  <meta property="og:description" content="Prove your liquidity is real, on Solana mainnet." />
+  <meta property="og:url" content="%SITE%/teams" />
+  <link rel="canonical" href="%SITE%/teams" />
+</head>
+<body data-page="teams">
+  <!--@nav-->
+  <main id="main">
+    <section class="page-hero b">
+      <p class="kicker">For token teams &amp; launchpads</p>
+      <h1>Prove your liquidity is <b>real</b>.</h1>
+      <p class="lede">Buyers have learned not to trust market cap. Give them a number they can check themselves: your sellable value, written on Solana mainnet.</p>
+      <div class="cta-row"><a class="btn y arrow" href="#prove">How to prove it</a><a class="ghost arrow" href="#badge">Get the badge</a></div>
+      <div class="hero-shape sq"></div>
+    </section>
+
+    <section class="block" id="prove">
+      <div class="section-head reveal"><span class="num">01</span><h2>Four steps to a verdict worth showing</h2></div>
+      <ol class="steps-list">
+        <li class="reveal"><div><h3>Check where you stand</h3><p>Run your mint on <a href="/check">Check a token</a>. Note your exit depth and sellable ratio. That's what serious buyers will see.</p></div></li>
+        <li class="reveal"><div><h3>Remove the red flags</h3><p>Revoke freeze authority and mint authority. Each costs 30 and 20 points and tells holders you can still freeze or dilute them.</p></div></li>
+        <li class="reveal"><div><h3>Deepen the exit, not the volume</h3><p>Sellable rewards liquidity a seller can use. Add depth to your main pool. Wash trading raises the fake-volume score and lowers your grade.</p></div></li>
+        <li class="reveal"><div><h3>Stamp it and show it</h3><p>Record the verdict on Solana with one Memo transaction (0.000005 SOL). Then embed the badge below. It reads the latest verdict from chain, so it can't be faked by editing your site.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="block y" id="badge">
+      <div class="section-head reveal"><span class="num">02</span><h2>Live badge</h2><p>An SVG that always shows the latest on-chain verdict for your mint. Clicking it opens a fresh live check.</p></div>
+      <form class="search reveal" id="badgeForm" style="max-width:760px"><input id="badgeMint" value="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" spellcheck="false" aria-label="Your token mint" /><button>Preview</button></form>
+      <div class="badge-demo reveal"><img id="badgeImg" alt="Sellable badge preview" /></div>
+      <div class="termpanel codebox reveal"><div class="th"><span>embed</span><b>HTML</b></div><pre id="badgeCode"></pre><button class="copy" data-copy="badgeCode">Copy</button></div>
+    </section>
+
+    <section class="block k">
+      <div class="section-head reveal"><span class="num">03</span><h2>For launchpads</h2><p>Show buyers the sellable value next to the displayed one, on every listing.</p></div>
+      <div class="cards">
+        <div class="card y reveal"><span class="lab">REST</span><h3>/api/scan</h3><p>Full verdict per mint: grade, score, exit ladder, exit depth, flags.</p></div>
+        <div class="card reveal"><span class="lab">On-chain</span><h3>Memo ledger</h3><p>Read published verdicts with one <code>getSignaturesForAddress</code> call. No API needed.</p></div>
+        <div class="card r reveal"><span class="lab">Badge</span><h3>/api/badge</h3><p>Drop-in SVG for listing pages.</p></div>
+      </div>
+      <div class="cta-row reveal"><a class="btn y arrow" href="/pricing">Pricing</a><a class="ghost arrow" style="background:transparent;color:var(--paper);border-color:var(--paper)" href="/contact">Talk to us</a></div>
+    </section>
+  </main>
+  <!--@foot-->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!--@head-->
+  <title>For traders · Sellable</title>
+  <meta name="description" content="Know your exit before you enter. Exit depth, live exit ladder, fake-volume score and copycat check for any Solana token." />
+  <meta property="og:title" content="For traders · Sellable" />
+  <meta property="og:description" content="Know your exit before you enter any Solana token." />
+  <meta property="og:url" content="%SITE%/traders" />
+  <link rel="canonical" href="%SITE%/traders" />
+</head>
+<body data-page="traders">
+  <!--@nav-->
+  <main id="main">
+    <section class="page-hero y">
+      <p class="kicker">For traders</p>
+      <h1>Know your <b>exit</b> before you enter.</h1>
+      <p class="lede">A market cap tells you what the last trade implied. It doesn't tell you what you'll get. Sellable quotes your real sale, live, before you buy.</p>
+      <div class="cta-row"><a class="btn arrow" href="/check">Check a token</a><a class="ghost arrow" href="/board">Today's board</a></div>
+      <div class="hero-shape"></div>
+    </section>
+
+    <section class="block">
+      <div class="section-head reveal"><span class="num">01</span><h2>Four questions before every buy</h2></div>
+      <ol class="steps-list">
+        <li class="reveal"><div><h3>Can I get out at my size?</h3><p><b>Exit depth</b> is the largest single sale that loses ≤10%. If your position is bigger, you'll pay more than 10% to leave, or you'll have to sell in pieces while others sell first.</p></div></li>
+        <li class="reveal"><div><h3>What does each size actually return?</h3><p>The <b>exit ladder</b> shows live Jupiter quotes for selling $100, $1k, $10k, $100k and $1M. Red rungs lose more than 10%.</p></div></li>
+        <li class="reveal"><div><h3>Is the volume real demand?</h3><p>The <b>fake-volume score</b> reads the last 300 trades in the top pool: wallets that bought and sold, robotic repeat sizes, and how much the top three wallets did.</p></div></li>
+        <li class="reveal"><div><h3>Is this even the right token?</h3><p>The <b>same-name check</b> lists every Solana token with the same ticker and marks the one with a CoinGecko listing and the deepest liquidity as real.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="block b">
+      <div class="section-head reveal"><span class="num">02</span><h2>A simple sizing rule</h2></div>
+      <div class="cards">
+        <div class="card reveal"><span class="n">≤ ½</span><h3>Half the depth</h3><p>Keep any position under half the exit depth. You'll still get out if liquidity thins or others rush the door.</p></div>
+        <div class="card y reveal"><span class="n">THIN</span><h3>Trade small</h3><p>Fine for small, short trades. Watch the ladder, not the chart.</p></div>
+        <div class="card r reveal"><span class="n">TRAP</span><h3>Walk away</h3><p>Freeze authority, honeypot flags, copycats or almost no exit. The displayed price is fiction.</p></div>
+      </div>
+      <p class="reveal" style="margin-top:22px;font-weight:600;max-width:46em">This is a rule of thumb, not financial advice. Quotes change every block.</p>
+    </section>
+
+    <section class="block k">
+      <div class="section-head reveal"><span class="num">03</span><h2>Let your bot ask first</h2><p>If you trade with an AI agent or a script, give it the same check over MCP or REST.</p></div>
+      <div class="termpanel reveal"><div class="th"><span>terminal</span><b>REST</b></div><pre data-origin>curl "%ORIGIN%/api/scan?mint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"</pre></div>
+      <div class="cta-row reveal"><a class="btn y arrow" href="/agents">Agent setup</a></div>
+    </section>
+  </main>
+  <!--@foot-->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
