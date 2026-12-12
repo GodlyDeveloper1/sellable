@@ -127,6 +127,18 @@ function shell() {
     }
   });
 
+  // 3D tilt on cards
+  if (!reduce && matchMedia('(pointer:fine)').matches)
+    $$('.card, .plan, .contact-grid a').forEach((c) => {
+      c.classList.add('tilt');
+      c.addEventListener('mousemove', (e) => {
+        const r = c.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        c.style.transform = `perspective(900px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 9).toFixed(2)}deg) translateY(-4px)`;
+      });
+      c.addEventListener('mouseleave', () => (c.style.transform = ''));
+    });
+
   // magnetic primary buttons
   if (!reduce && matchMedia('(pointer:fine)').matches)
     $$('.btn, .search button, .wallet-btn').forEach((b) => {

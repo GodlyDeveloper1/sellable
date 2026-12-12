@@ -1,10 +1,24 @@
 import './style.css';
 import './site.css';
+import './theme.css';
 import { $, $$, esc, usd, full, pct, api, boot, countUp, solscan, CONFIG, configReady } from './core.js';
 import { getBoard, rows, totalsLine, ticker, initBoard } from './board.js';
 
 boot();
 const page = document.body.dataset.page;
+
+/* ---------- 3D scenes ---------- */
+let heroScene = null, pendingRatio = null;
+const scenes = $$('[data-3d]');
+if (scenes.length) {
+  const start = () => import('./scene3d.js').then((m) => scenes.forEach((el) => {
+    try {
+      const s = m.mount(el, { mode: el.dataset['3d'] });
+      if (el.dataset['3d'] === 'hero') { heroScene = s; if (pendingRatio != null) s.set(pendingRatio); }
+    } catch { el.remove(); }
+  }));
+  'requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 800 }) : setTimeout(start, 200);
+}
 
 /* ---------- home ---------- */
 function setHero(t) {
@@ -15,6 +29,8 @@ function setHero(t) {
   $('#heroShown').textContent = full(t.displayed_value_usd);
   countUp($('#heroReal'), t.sellable_market_cap_usd);
   $('#heroRatio').textContent = pct(t.sellable_ratio);
+  pendingRatio = t.sellable_ratio;
+  heroScene?.set(t.sellable_ratio);
   tag.classList.add('go');
 }
 
@@ -37,7 +53,7 @@ function story() {
 }
 
 function howSteps() {
-  const COLORS = { yellow: ['#ffd400', '#0b0b0b'], blue: ['#1f3dff', '#ffffff'], red: ['#ff2a1f', '#ffffff'], ink: ['#0b0b0b', '#ffd400'] };
+  const COLORS = { yellow: ['#111310', '#c6ff3d'], blue: ['#111310', '#eceee6'], red: ['#170d0b', '#ff5a47'], ink: ['#c6ff3d', '#0a0b09'] };
   const n = $('#howNum');
   if (!n) return;
   const o = new IntersectionObserver((es) => es.forEach((e) => {
