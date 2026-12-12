@@ -283,3 +283,8 @@ h1 em, .h2 em { background: none; color: var(--acc); font-weight: 700; padding: 
 .curtain.out { height: 0; animation: blindDown .5s cubic-bezier(.7, 0, .2, 1) forwards; }
 .curtain.out i { animation: none; transform: none; }
 @keyframes blindDown { from { height: 0; } to { height: 100vh; } }
+code.hl { background: var(--s2); color: var(--acc); border: 1px solid rgba(198, 255, 61, .3); border-radius: 8px; padding: 2px 8px; font-size: .9em; }
+.legend i { border-radius: 4px; border: 1px solid transparent; }
+.legend { color: var(--mute); }
+.termpanel pre { color: #e3e6dc; }
+.footer-search input { color: var(--text); }

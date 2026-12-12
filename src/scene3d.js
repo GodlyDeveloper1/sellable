@@ -35,7 +35,7 @@ export function mount(el, { mode = 'hero' } = {}) {
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.02).texture;
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
   camera.position.set(0, 0, hero ? 10 : 11);
 
@@ -45,9 +45,9 @@ export function mount(el, { mode = 'hero' } = {}) {
   // the tag
   const geo = new THREE.ExtrudeGeometry(tagShape(), { depth: 0.22, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 6, curveSegments: 48 });
   geo.center();
-  const glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0.06, transmission: 1, thickness: 0.6, ior: 1.5, clearcoat: 1, clearcoatRoughness: 0.05, attenuationColor: new THREE.Color(0xc6ff3d), attenuationDistance: 6, specularIntensity: 1 });
+  const glass = new THREE.MeshPhysicalMaterial({ color: 0x161a12, metalness: 0.55, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 1.4, emissive: 0xc6ff3d, emissiveIntensity: 0.025 });
   const tag = new THREE.Mesh(geo, glass);
-  const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), new THREE.LineBasicMaterial({ color: ACC, transparent: true, opacity: 0.85 }));
+  const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), new THREE.LineBasicMaterial({ color: ACC, transparent: true, opacity: 1 }));
   tag.add(edges);
   const strike = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.12, 0.12), new THREE.MeshStandardMaterial({ color: RED, emissive: RED, emissiveIntensity: 0.6, roughness: 0.4 }));
   strike.rotation.z = 0.42; strike.position.set(0, -0.35, 0.22);
