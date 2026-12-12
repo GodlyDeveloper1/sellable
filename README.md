@@ -13,7 +13,24 @@ Every chart shows a market cap. For most long-tail Solana tokens that number can
 - **On Solana**: verdicts are written to mainnet with the Memo program and read back from chain.
 - **For agents**: an MCP server so trading agents call `check_sellable` before they buy.
 
-> Live app: `https://<your-deployment>.vercel.app` · Demo video: `<link>`
+> **Live app: __LIVE__** · Demo video: `<link>`
+
+## The site
+
+A launch-ready product site, not a one-page demo. Shared nav and footer on every page.
+
+| Page | What it's for |
+|---|---|
+| [Home](__LIVE__) | The problem story (horizontal scroll), live stats, reality board teaser |
+| [Check a token](__LIVE__/check) | The scanner: full verdict for any mint |
+| [Reality board](__LIVE__/board) | Trending Solana tokens, displayed vs sellable, stamp the board on Solana |
+| [For traders](__LIVE__/traders) | Sizing positions under exit depth |
+| [For token teams & launchpads](__LIVE__/teams) | How a project proves its liquidity is real + live on-chain badge |
+| [For AI agents](__LIVE__/agents) | MCP setup, [/agents.md](__LIVE__/agents.md) skill file, [/llms.txt](__LIVE__/llms.txt) |
+| [Pricing](__LIVE__/pricing) | Free for people; Pro API and partner plans |
+| [Methodology](__LIVE__/methodology) | Every formula and its limits |
+| [Proof](__LIVE__/proof) | Verdicts read back from Solana mainnet, with tx links and live counters |
+| [FAQ](__LIVE__/faq) · [About](__LIVE__/about) · [Contact](__LIVE__/contact) · [Terms](__LIVE__/terms) · [Privacy](__LIVE__/privacy) | |
 
 ## Screenshots
 
@@ -41,7 +58,7 @@ Plan switching is one setting: `COINGECKO_PLAN=demo` uses `api.coingecko.com` wi
 ## How Solana is used
 
 1. **Live Solana liquidity**: every exit number is a real Jupiter swap quote routed across all Solana DEXes (Raydium, Orca, Meteora, Pump AMM…), not a model.
-2. **Verdicts on mainnet**: "Stamp on Solana" writes a compact verdict with the SPL **Memo program**, signed in Phantom:
+2. **Verdicts on mainnet**: "Stamp on Solana" writes a compact verdict with the SPL **Memo program**, signed in the user's wallet (Phantom, Solflare or Backpack, chosen from a picker):
    `SELLABLE1 <mint> <grade> <score> <displayedUsd> <sellableUsd> <depthUsd> <washPct> <unix>`
    Ten verdicts fit in one transaction, so a whole board costs **0.000005 SOL** (one base fee). No custom program was deployed, so there's no rent and nothing to trust but the chain.
 3. **Reading from chain**: `/api/verdicts` and the MCP tool read verdicts with one `getSignaturesForAddress` call on the publisher wallet (`PUBLISHER_ADDRESS`). Any wallet, app or agent can do the same without this website.
@@ -49,12 +66,14 @@ Plan switching is one setting: `COINGECKO_PLAN=demo` uses `api.coingecko.com` wi
 ## For AI agents (MCP)
 
 ```bash
-claude mcp add --transport http sellable https://<your-deployment>.vercel.app/api/mcp
+claude mcp add --transport http sellable __LIVE__/api/mcp
 ```
 
 Tools: `check_sellable(mint)`, `max_safe_size(mint, max_loss_pct)`, `trending_reality_check(limit)`.
 
-REST: `GET /api/scan?mint=…` · `GET /api/trending` · `GET /api/verdicts?mint=…`
+REST: `GET /api/scan?mint=…` · `GET /api/trending` · `GET /api/verdicts?mint=…` · `GET /api/badge?mint=…` (SVG of the latest on-chain verdict)
+
+Agent files: `/agents.md` (skill file with buying rules) and `/llms.txt`.
 
 ## Run it locally
 
@@ -75,7 +94,7 @@ npx vercel dev              # app + API on http://localhost:3000
 |---|---|
 | `COINGECKO_API_KEY` | Demo or Analyst key. Never commit it. |
 | `COINGECKO_PLAN` | `demo` or `pro` |
-| `PUBLISHER_ADDRESS` | Public address of the Phantom wallet whose memos form the official ledger |
+| `PUBLISHER_ADDRESS` | Public address of the wallet whose memos form the official ledger (public key only) |
 | `SOLANA_RPC_URL` / `PUBLIC_SOLANA_RPC_URL` | Mainnet RPC (default: keyless publicnode) |
 
 ## How the numbers are computed
