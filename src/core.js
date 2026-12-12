@@ -191,6 +191,31 @@ export async function ensureWallet() {
   return m.connected() ? m : openPicker();
 }
 
+/** In-site confirm dialog (replaces the browser's confirm()). Resolves true/false. */
+export function confirmModal({ title, rows = [], note = '', ok = 'Continue' }) {
+  return new Promise((resolve) => {
+    const box = document.createElement('div');
+    box.className = 'picker';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.innerHTML = `<div class="picker-card">
+      <div class="picker-head"><h3>${esc(title)}</h3><button class="x" data-no aria-label="Close">×</button></div>
+      <dl class="confirm-rows">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      ${note ? `<p class="picker-note">${esc(note)}</p>` : ''}
+      <div class="confirm-actions"><button class="ghost" data-no>Cancel</button><button class="btn" data-yes>${esc(ok)}</button></div>
+    </div>`;
+    const done = (v) => { box.remove(); removeEventListener('keydown', key); resolve(v); };
+    const key = (e) => e.key === 'Escape' && done(false);
+    box.onclick = (e) => {
+      if (e.target === box || e.target.closest('[data-no]')) done(false);
+      else if (e.target.closest('[data-yes]')) done(true);
+    };
+    addEventListener('keydown', key);
+    document.body.append(box);
+    box.querySelector('[data-yes]').focus();
+  });
+}
+
 /** Record verdicts on Solana mainnet with a Memo transaction signed in the user's wallet. */
 export async function stamp(verdicts, outEl, after) {
   try {
@@ -198,7 +223,13 @@ export async function stamp(verdicts, outEl, after) {
     const { encodeVerdict } = await import('../lib/verdict-memo.js');
     const memos = verdicts.map(encodeVerdict);
     const { txCount, feeSol } = w.plan(memos);
-    if (!confirm(`Write ${memos.length} verdict${memos.length > 1 ? 's' : ''} to Solana mainnet?\n\n${txCount} transaction${txCount > 1 ? 's' : ''} · network fee ≈ ${feeSol} SOL\nYou'll approve in your wallet.`)) return;
+    const ok = await confirmModal({
+      title: `Stamp ${memos.length} verdict${memos.length > 1 ? 's' : ''} on Solana`,
+      rows: [['Network', 'Solana mainnet'], ['Program', 'SPL Memo'], ['Transactions', String(txCount)], ['Network fee', `≈ ${feeSol} SOL`], ['Signing wallet', `${w.connected().name} · ${w.connected().address.slice(0, 4)}…${w.connected().address.slice(-4)}`]],
+      note: "You'll approve it in your wallet. Verdicts are public and permanent once recorded.",
+      ok: 'Stamp on Solana',
+    });
+    if (!ok) return;
     if (outEl) outEl.textContent = 'Waiting for your wallet…';
     await configReady;
     const sigs = await w.writeMemos(memos, CONFIG.rpc);
