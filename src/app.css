@@ -1,8 +1,8 @@
 /* App shell: fixed sidebar on desktop, icon rail on medium screens, bottom tab bar on phones.
    Same dark theme, one lime accent, no gradients. */
-[data-shell="app"] { --side: 248px; padding-left: var(--side); overflow-x: hidden; }
+[data-shell="app"] { --side: 248px; padding-left: var(--side); overflow-x: clip; }
 [data-shell="app"] main { min-height: 100vh; }
-html { overflow-x: hidden; }
+html, body { overflow-x: clip; }
 img, svg, canvas, pre, table { max-width: 100%; }
 
 .side { position: fixed; z-index: 45; left: 0; top: 0; bottom: 0; width: var(--side); display: flex; flex-direction: column; gap: 6px; padding: 20px 14px; background: #0c0d0b; border-right: var(--line); overflow-y: auto; }
