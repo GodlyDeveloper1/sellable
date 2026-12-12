@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!--@head-->
+  <title>Dashboard · Sellable</title>
+  <meta name="description" content="Connect any Solana wallet or paste an address: see what your tokens display vs what you could actually sell them for, with exit depth, fake volume and token controls." />
+  <meta property="og:title" content="Dashboard · Sellable" />
+  <meta property="og:description" content="Your bag shows $X. You could actually get $Y." />
+  <meta property="og:url" content="%SITE%/dashboard" />
+  <link rel="canonical" href="%SITE%/dashboard" />
+</head>
+<body data-page="dashboard" data-shell="app">
+  <!--@nav-->
+  <main id="main">
+    <section class="page-hero">
+      <p class="kicker"><span class="live-dot"></span>Dashboard · live quotes</p>
+      <h1>Your bag, <b>honestly</b> priced.</h1>
+      <div class="dash-controls">
+        <div class="dash-card">
+          <h3>Your wallet</h3>
+          <div class="wallet-slot"></div>
+        </div>
+        <div class="dash-card">
+          <h3>Check any wallet</h3>
+          <form class="search" id="addrForm" autocomplete="off">
+            <input id="addrInput" placeholder="Paste a Solana wallet address" spellcheck="false" aria-label="Solana wallet address" />
+            <button type="submit">View</button>
+          </form>
+        </div>
+      </div>
+      <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <span><b>Read-only, and your address stays in your browser.</b> Balances are read directly from public Solana RPC. Only the token mints and amounts are sent to Sellable to price them. We never store or log your address, and viewing needs no signature. Signing only happens if you choose to stamp a verdict on Solana.</span></p>
+      <div class="scene" data-3d="mini" aria-hidden="true"></div>
+    </section>
+    <section class="block">
+      <div class="viewing" id="viewing"></div>
+      <div id="dashOut"></div>
+    </section>
+  </main>
+  <!--@foot-->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
