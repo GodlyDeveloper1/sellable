@@ -207,3 +207,8 @@ img, svg, canvas, pre, table { max-width: 100%; }
 .hflags .flag { white-space: nowrap; }
 .hacts a, .hacts button { white-space: nowrap; }
 @media (max-width: 1100px) { .hrow:not(.wrow) { grid-template-columns: 1fr 1fr; } }
+.other { margin-top: 16px; max-width: 760px; }
+.other summary { cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; color: var(--mute); font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.other summary:hover { color: var(--text); }
+.other .search { margin-top: 8px; }
+.state.gate { padding-top: clamp(40px, 7vw, 80px); padding-bottom: clamp(40px, 7vw, 80px); }

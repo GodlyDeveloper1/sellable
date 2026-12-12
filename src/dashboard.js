@@ -18,9 +18,9 @@ const glyph = (path) => `<div class="glyph"><svg viewBox="0 0 24 24">${path}</sv
 function showEmpty() {
   current = null;
   $('#viewing').innerHTML = '';
-  out().innerHTML = `<div class="state reveal in">${glyph('<path d="M12 3 21 7v13H3V7z"/><circle cx="12" cy="9" r="1.6"/><path d="m7 16 10-4"/>')}
-    <h3>See what your bag is really worth</h3>
-    <p>Connect any Solana wallet, or paste an address above to view it read-only. We'll price every token with CoinGecko and ask Jupiter what you'd actually get if you sold.</p>
+  out().innerHTML = `<div class="state gate reveal in">${glyph('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>')}
+    <h3>Connect a wallet to open your dashboard</h3>
+    <p>Your holdings, what they'd actually sell for, exit depth, fake volume and token risks appear once a Solana wallet is connected. Viewing is read-only and needs no signature.</p>
     <div class="cta-row" style="justify-content:center;margin-top:6px"><button class="btn" data-connect>Connect wallet</button></div></div>`;
 }
 
