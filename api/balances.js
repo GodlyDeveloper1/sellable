@@ -6,7 +6,10 @@ const NODES = [process.env.SOLANA_BALANCE_RPC_URL, 'https://api.mainnet-beta.sol
 const isAddr = (s) => typeof s === 'string' && /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(s);
 
 async function rpc(url, method, params) {
-  const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
+  // cap each read so a wallet with an enormous number of token accounts fails cleanly instead of timing out
+  const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }), signal: AbortSignal.timeout(12000) });
+  const len = Number(r.headers.get('content-length') || 0);
+  if (len > 25_000_000) throw new Error('This wallet holds too many token accounts to read here');
   const j = await r.json().catch(() => ({ error: { message: `HTTP ${r.status}` } }));
   if (j.error) throw new Error(j.error.message || 'RPC error');
   return j.result;
@@ -31,7 +34,11 @@ export default async function handler(req, res) {
         m.set(i.mint, { mint: i.mint, amount: ((prev ? BigInt(prev.amount) : 0n) + amt).toString(), decimals: i.tokenAmount.decimals });
       }
       return res.status(200).json({ holdings: [...m.values()], frozen });
-    } catch (e) { lastErr = e; }
+    } catch (e) {
+      lastErr = e.name === 'TimeoutError' ? new Error('This wallet holds too many token accounts to read in time') : e;
+      if (/too many/.test(lastErr.message)) break;
+    }
   }
-  res.status(502).json({ error: 'Solana RPC refused the balance lookup' + (lastErr ? ` (${lastErr.message})` : '') + '. Set SOLANA_BALANCE_RPC_URL to a keyed RPC (e.g. a free Helius key).' });
+  const tooMany = /too many/.test(lastErr?.message || '');
+  res.status(tooMany ? 413 : 502).json({ error: tooMany ? lastErr.message + '.' : 'Solana RPC refused the balance lookup' + (lastErr ? ` (${lastErr.message})` : '') + '. Try again in a moment.' });
 }
