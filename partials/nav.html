@@ -1,0 +1,44 @@
+<div id="progress" aria-hidden="true"></div>
+  <div class="curtain" aria-hidden="true"><i></i><i></i><i></i></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <a class="wordmark" href="/" aria-label="Sellable home">
+      <svg class="wm-tag" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 58 16v44H6V16z" fill="#ffd400" stroke="#0b0b0b" stroke-width="5"/><circle cx="32" cy="18" r="5" fill="#fff" stroke="#0b0b0b" stroke-width="4"/><path d="M14 46 50 32" stroke="#ff2a1f" stroke-width="7"/></svg>
+      <span>SELLABLE</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/check" data-nav="check">Check a token</a>
+      <a href="/board" data-nav="board">Reality board</a>
+      <div class="drop">
+        <button class="drop-btn" aria-expanded="false">Who it's for</button>
+        <div class="drop-menu">
+          <a href="/traders" data-nav="traders"><b class="sw y"></b>Traders<small>Size positions you can exit</small></a>
+          <a href="/teams" data-nav="teams"><b class="sw b"></b>Token teams &amp; launchpads<small>Prove your liquidity is real</small></a>
+          <a href="/agents" data-nav="agents"><b class="sw r"></b>AI agents<small>MCP, agents.md, llms.txt</small></a>
+        </div>
+      </div>
+      <a href="/methodology" data-nav="methodology">Methodology</a>
+      <a href="/proof" data-nav="proof">Proof</a>
+      <a href="/pricing" data-nav="pricing">Pricing</a>
+    </nav>
+    <button class="wallet-btn" id="walletBtn" type="button">Connect wallet</button>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+  </header>
+  <div class="menu" id="menu" aria-hidden="true">
+    <a href="/check" class="m y">Check a token</a>
+    <a href="/board" class="m b">Reality board</a>
+    <a href="/traders" class="m">Traders</a>
+    <a href="/teams" class="m">Token teams</a>
+    <a href="/agents" class="m r">AI agents</a>
+    <a href="/methodology" class="m">Methodology</a>
+    <a href="/proof" class="m">Proof</a>
+    <a href="/pricing" class="m">Pricing</a>
+  </div>
+  <div class="picker" id="picker" role="dialog" aria-modal="true" aria-labelledby="pickerTitle" hidden>
+    <div class="picker-card">
+      <div class="picker-head"><h3 id="pickerTitle">Connect a Solana wallet</h3><button class="x" data-close aria-label="Close">×</button></div>
+      <p class="picker-note">Used only to sign Memo transactions that record verdicts on Solana. Sellable never sees your keys.</p>
+      <ul class="picker-list" id="pickerList"></ul>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>

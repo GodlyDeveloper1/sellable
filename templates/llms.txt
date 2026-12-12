@@ -1,0 +1,33 @@
+# Sellable
+
+> Sellable shows the price you can actually get for any Solana token: displayed market cap next to Sellable Market Cap (the best live exit across every Solana DEX), exit depth, fake-volume share, copycat detection and token controls. Data from the CoinGecko on-chain API, quotes from Jupiter, verdicts recorded on Solana mainnet with the Memo program. Built by Diaguren Labs, Lagos.
+
+## For agents
+
+- [Agent skill file](%SITE%/agents.md): when to call Sellable, tools, and rules before buying
+- [MCP server](%SITE%/api/mcp): POST JSON-RPC, tools check_sellable, max_safe_size, trending_reality_check
+- [Scan API](%SITE%/api/scan?mint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263): full verdict JSON for a mint
+- [Trending API](%SITE%/api/trending): reality board JSON
+- [Verdicts API](%SITE%/api/verdicts): verdicts read from Solana mainnet
+- [Badge](%SITE%/api/badge?mint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263): SVG badge of the latest on-chain verdict
+
+## Docs
+
+- [Methodology](%SITE%/methodology): formulas for Sellable Market Cap, exit depth, fake volume, score and grade, with limits
+- [Proof](%SITE%/proof): verdicts on Solana mainnet with transaction links
+- [FAQ](%SITE%/faq)
+- [Pricing](%SITE%/pricing)
+
+## Product
+
+- [Check a token](%SITE%/check)
+- [Reality board](%SITE%/board)
+- [For traders](%SITE%/traders)
+- [For token teams and launchpads](%SITE%/teams)
+- [For AI agents](%SITE%/agents)
+
+## Optional
+
+- [About](%SITE%/about)
+- [Contact](%SITE%/contact)
+- [Source code](https://github.com/GodlyDeveloper1/sellable)
