@@ -296,3 +296,6 @@ code.hl { background: var(--s2); color: var(--acc); border: 1px solid rgba(198, 
 .confirm-rows dt { color: var(--mute); font-weight: 600; }
 .confirm-rows dd { font-family: 'IBM Plex Mono', ui-monospace, monospace; color: var(--text); text-align: right; }
 .confirm-actions { display: flex; gap: 10px; justify-content: flex-end; padding: 6px 20px 20px; }
+/* keep the grade word clear of the score ring */
+.tile .grade { font-size: clamp(38px, 4.4vw, 68px); padding-right: 120px; }
+.ring { width: 104px; height: 104px; }

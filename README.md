@@ -36,8 +36,8 @@ A launch-ready product site, not a one-page demo. Shared nav and footer on every
 
 | | |
 |---|---|
-| ![Hero](docs/hero.png) | ![Token check](docs/scan.png) |
-| ![Reality board](docs/board.png) | ![Agents](docs/agents.png) |
+| ![Home: live displayed vs sellable](docs/hero.jpg) | ![Token check: BONK verdict, exit ladder, exit depth](docs/scan.jpg) |
+| ![Reality board: trending Solana tokens](docs/board.jpg) | ![Proof: verdicts read back from Solana mainnet](docs/proof.jpg) |
 
 ## How CoinGecko API is used
 

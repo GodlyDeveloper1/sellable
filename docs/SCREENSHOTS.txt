@@ -1,1 +1,0 @@
-Put 2–4 screenshots of the LIVE deployed app here (hero.png, scan.png, board.png, agents.png). Use real data only.
