@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!--@head-->
+  <title>FAQ · Sellable</title>
+  <meta name="description" content="Common questions about Sellable: what Sellable Market Cap means, where the data comes from, on-chain verdicts, wallets and agents." />
+  <meta property="og:title" content="FAQ · Sellable" />
+  <meta property="og:description" content="Questions about Sellable, answered." />
+  <meta property="og:url" content="%SITE%/faq" />
+  <link rel="canonical" href="%SITE%/faq" />
+</head>
+<body data-page="faq">
+  <!--@nav-->
+  <main id="main">
+    <section class="page-hero r">
+      <p class="kicker">FAQ</p>
+      <h1>Fair <b>questions</b>.</h1>
+      <div class="hero-shape sq"></div>
+    </section>
+    <section class="block">
+      <div class="faq">
+        <details class="reveal" open><summary>What is Sellable Market Cap?</summary><div class="a">The most dollars anyone could actually receive by selling the token's supply on Solana right now, using live Jupiter quotes. It sits next to the displayed market cap so you can see the gap. <a href="/methodology#smc">Formula</a>.</div></details>
+        <details class="reveal"><summary>Where does the data come from?</summary><div class="a">Prices, pools, trades, holders and token security info come from the CoinGecko on-chain API. Sale quotes come from Jupiter. Verdicts are read from Solana mainnet.</div></details>
+        <details class="reveal"><summary>Why is a big token like BONK showing a tiny sellable ratio?</summary><div class="a">Large coins also trade on centralised exchanges, which Sellable can't quote. Their on-chain ratio is low by design, so coins with a CoinGecko listing get a floor in the score instead of a penalty. For long-tail tokens with no CEX listing, on-chain is the only exit.</div></details>
+        <details class="reveal"><summary>Is this financial advice?</summary><div class="a">No. Sellable measures how much of a token you could sell, now. It says nothing about where the price goes next.</div></details>
+        <details class="reveal"><summary>What does "Stamp on Solana" do?</summary><div class="a">It writes one Memo transaction to Solana mainnet containing the grade, score, displayed and sellable value. You sign it in your own wallet; the network fee is 0.000005 SOL. No custom program, no token, nothing to approve but the memo.</div></details>
+        <details class="reveal"><summary>Which wallets work?</summary><div class="a">Phantom, Solflare and Backpack. "Connect wallet" opens a picker; the site never sees your keys.</div></details>
+        <details class="reveal"><summary>Why does the Proof page only show one wallet's verdicts?</summary><div class="a">Anyone can write a memo, so the public ledger only trusts the publisher wallet. Memos you write from your own wallet are still on-chain and linked to your transaction.</div></details>
+        <details class="reveal"><summary>How do I connect my AI agent?</summary><div class="a">Add the MCP server: <code>claude mcp add --transport http sellable &lt;site&gt;/api/mcp</code>. Full setup on <a href="/agents">For AI agents</a>, plus <a href="/agents.md">/agents.md</a> and <a href="/llms.txt">/llms.txt</a>.</div></details>
+        <details class="reveal"><summary>How fresh are the numbers?</summary><div class="a">A token check is quoted live when you run it and cached for up to 60 seconds. The reality board refreshes every few minutes.</div></details>
+        <details class="reveal"><summary>My token got a TRAP grade. What can I do?</summary><div class="a">Revoke freeze and mint authority, deepen your main pool, and stop any wash trading. Then re-check and stamp a new verdict. See <a href="/teams">For token teams</a>.</div></details>
+      </div>
+    </section>
+  </main>
+  <!--@foot-->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

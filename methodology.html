@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!--@head-->
+  <title>Methodology · Sellable</title>
+  <meta name="description" content="How Sellable Market Cap, exit depth, fake-volume and the 0–100 score are computed, with formulas, data sources and limits." />
+  <meta property="og:title" content="Methodology · Sellable" />
+  <meta property="og:description" content="Formulas, sources and limits behind every Sellable number." />
+  <meta property="og:url" content="%SITE%/methodology" />
+  <link rel="canonical" href="%SITE%/methodology" />
+</head>
+<body data-page="methodology">
+  <!--@nav-->
+  <main id="main">
+    <section class="page-hero y">
+      <p class="kicker">Methodology</p>
+      <h1>Every number, <b>shown</b> working.</h1>
+      <p class="lede">No black box. Here is exactly what we fetch, what we compute, and where it can be wrong.</p>
+      <div class="hero-shape"></div>
+    </section>
+    <section class="block">
+      <div class="doc">
+        <nav class="toc" aria-label="On this page">
+          <a href="#sources">Data sources</a>
+          <a href="#ladder">Exit ladder</a>
+          <a href="#depth">Exit depth</a>
+          <a href="#smc">Sellable Market Cap</a>
+          <a href="#wash">Fake volume</a>
+          <a href="#copy">Same-name check</a>
+          <a href="#score">Score &amp; grade</a>
+          <a href="#onchain">On-chain record</a>
+          <a href="#limits">Limits</a>
+        </nav>
+        <div class="prose">
+          <section id="sources">
+            <h2>Data sources</h2>
+            <p>All market data comes from the <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko on-chain API</a> on the Solana network: token price, market cap or FDV, supply, pools and reserves, the last 300 trades in the top pool, token info (mint and freeze authority, honeypot flag, GT score, holders), pool search for copycats, and trending pools. Sale quotes come from Jupiter, which routes across every Solana DEX.</p>
+          </section>
+          <section id="ladder">
+            <h2>Exit ladder</h2>
+            <p>For each size S in $100, $1k, $10k, $100k and $1M we convert S to tokens at CoinGecko's price and ask Jupiter for a token → USDC quote.</p>
+            <div class="formula"><div class="fh">Haircut</div><pre>tokens(S)  = S / price
+received   = Jupiter quote(tokens(S) → USDC)
+haircut(S) = 1 − received / S</pre></div>
+          </section>
+          <section id="depth">
+            <h2>Exit depth</h2>
+            <p>The largest single sale that loses at most 10%. We take the last rung under 10% and the first rung over it, then bisect between them on a log scale with four extra quotes.</p>
+            <div class="formula"><div class="fh">Exit depth</div><pre>lo = largest S with haircut(S) ≤ 10%
+hi = smallest S with haircut(S) > 10%
+repeat 4×:  mid = √(lo · hi)
+            haircut(mid) ≤ 10% ? lo = mid : hi = mid
+exit_depth = lo          (capped at $1M)</pre></div>
+          </section>
+          <section id="smc">
+            <h2>Sellable Market Cap</h2>
+            <p>The best real exit for the supply. We quote selling 100%, 10% and 1% of supply, plus the ladder, and keep the highest dollar amount actually received. Very large orders can route worse than smaller ones, so the maximum is the honest achievable number.</p>
+            <div class="formula"><div class="fh">Sellable Market Cap</div><pre>SMC = max( quote(100% supply), quote(10% supply), quote(1% supply), ladder quotes )
+if no route exists:  SMC = total pool reserves / 2
+sellable_ratio = SMC / displayed market cap</pre></div>
+          </section>
+          <section id="wash">
+            <h2>Fake volume</h2>
+            <p>From the last 300 trades in the token's top pool, by dollar volume V:</p>
+            <div class="formula"><div class="fh">Suspected wash share</div><pre>round_trip = Σ over wallets of 2 · min(bought, sold)
+repeats    = volume of trades where the same wallet used the same $ size ≥ 3 times
+top3       = volume share of the three busiest wallets
+wash %     = min(100, max(round_trip, repeats) / V · 100)
+turnover   = 24h volume / pool liquidity</pre></div>
+            <p>Arbitrage bots also trade both sides, so only heavy churn (above 40%) lowers the score.</p>
+          </section>
+          <section id="copy">
+            <h2>Same-name check</h2>
+            <p>We search CoinGecko pools for the token's symbol on Solana, group results by token address and sum their liquidity. The token with a CoinGecko coin listing, then the most liquidity, is marked real.</p>
+          </section>
+          <section id="score">
+            <h2>Score and grade</h2>
+            <div class="formula"><div class="fh">Score, 0–100</div><pre>depth     = min(60, log10(exit_depth) / 6 · 60)       $1M depth → 60
+realised  = min(25, sellable_ratio / 0.10 · 25)       CG-listed coins floor at 15
+quality   = GT score / 100 · 15
+churn     = − max(0, wash% − 40) / 60 · 30
+controls  = − 30 if freeze authority, − 20 if mint authority
+honeypot  → score = 0
+copycat   → score = min(score, 10)
+
+SELLABLE ≥ 65 · THIN 35–64 · TRAP &lt; 35</pre></div>
+            <p>Coins with a CoinGecko coin page usually also trade on centralised exchanges, which we can't quote, so a low on-chain ratio is not held fully against them.</p>
+          </section>
+          <section id="onchain">
+            <h2>On-chain record</h2>
+            <p>Verdicts are written to Solana mainnet with the SPL Memo program in a compact format. About ten fit in one transaction, so a full board costs one base fee.</p>
+            <div class="formula"><div class="fh">Memo format</div><pre>SELLABLE1 &lt;mint&gt; &lt;grade&gt; &lt;score&gt; &lt;displayedUsd&gt; &lt;sellableUsd&gt; &lt;depthUsd&gt; &lt;washPct&gt; &lt;unix&gt;</pre></div>
+            <p>Anyone can read them back with <code>getSignaturesForAddress</code> on the publisher wallet. See <a href="/proof">Proof</a>.</p>
+          </section>
+          <section id="limits">
+            <h2>Limits</h2>
+            <ul class="limits">
+              <li><b>Solana only</b>Centralised-exchange order books and other chains are not quoted.</li>
+              <li><b>A moment in time</b>Quotes change every block. A verdict is true when it was taken.</li>
+              <li><b>Price-impact, not slippage tolerance</b>We report what the route returns now, not what you'd get after others trade ahead of you.</li>
+              <li><b>Sample of trades</b>Fake volume uses the latest 300 trades in one pool, not full history.</li>
+              <li><b>Heuristics</b>Round trips can be honest market making; copycat ranking can miss a brand-new real token.</li>
+              <li><b>Not advice</b>Sellable measures exit liquidity. It doesn't say whether a token will go up.</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!--@foot-->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

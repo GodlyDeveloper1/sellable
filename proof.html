@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!--@head-->
+  <title>Proof on Solana · Sellable</title>
+  <meta name="description" content="Every Sellable verdict written on Solana mainnet with the Memo program, read back from chain with links to each transaction." />
+  <meta property="og:title" content="Proof on Solana · Sellable" />
+  <meta property="og:description" content="Verdicts on Solana mainnet, read back from chain." />
+  <meta property="og:url" content="%SITE%/proof" />
+  <link rel="canonical" href="%SITE%/proof" />
+</head>
+<body data-page="proof">
+  <!--@nav-->
+  <main id="main">
+    <section class="page-hero k">
+      <p class="kicker"><span class="live-dot"></span>Read from Solana mainnet at <span id="pRead">…</span></p>
+      <h1>Don't trust us. <b>Read the chain.</b></h1>
+      <p class="lede">Every verdict below was written with the SPL Memo program and read back just now with one RPC call. Nothing on this page comes from a database.</p>
+      <p style="margin-top:22px;font-weight:700">Publisher wallet: <a id="pubLink" target="_blank" rel="noopener" style="color:inherit"><span class="pubkey" id="pubKey">…</span></a></p>
+    </section>
+
+    <div class="stats proof-stats">
+      <div class="stat"><span class="lab">Verdicts on mainnet</span><span class="v" id="pVerdicts"><i class="sk"></i></span></div>
+      <div class="stat"><span class="lab">Tokens checked</span><span class="v good" id="pMints"><i class="sk"></i></span></div>
+      <div class="stat"><span class="lab">Displayed, all verdicts</span><span class="v bad" id="pShown"><i class="sk"></i></span></div>
+      <div class="stat"><span class="lab">Actually sellable</span><span class="v good" id="pReal"><i class="sk"></i></span></div>
+    </div>
+
+    <section class="block">
+      <p class="lab reveal" id="pTraps" style="margin-bottom:6px">&nbsp;</p>
+      <p class="reveal" id="pTxs" style="font-weight:600;margin-bottom:24px">&nbsp;</p>
+      <ol class="memos" id="proofList"><li class="memo">Reading Solana…</li></ol>
+    </section>
+
+    <section class="block y">
+      <div class="section-head reveal"><span class="num">✓</span><h2>Verify it yourself</h2><p>One public RPC call returns every memo the publisher wallet has written.</p></div>
+      <div class="termpanel codebox reveal"><div class="th"><span>terminal</span><b>Solana RPC</b></div><pre id="verifyCmd">…</pre><button class="copy" data-copy="verifyCmd">Copy</button></div>
+    </section>
+  </main>
+  <!--@foot-->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
