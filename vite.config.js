@@ -3,7 +3,9 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = process.cwd();
-const SITE = (process.env.SITE_URL || 'https://sellable-sol.vercel.app').replace(/\/$/, '');
+// Absolute URL for canonical / Open Graph / sitemap. On Vercel this is the production domain automatically.
+const SITE = (process.env.SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : 'http://localhost:3000')).replace(/\/$/, '');
 const pages = readdirSync(root).filter((f) => f.endsWith('.html'));
 const part = (n) => readFileSync(resolve(root, 'partials', n + '.html'), 'utf8');
 
