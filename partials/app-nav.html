@@ -1,0 +1,79 @@
+<div id="progress" aria-hidden="true"></div>
+  <div class="curtain" aria-hidden="true"><i></i><i></i><i></i><b class="rail"></b></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8 11h6"/></symbol>
+    <symbol id="i-board" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-watch" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+    <symbol id="i-proof" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.4 3.4 8.3 8 9 4.6-.7 8-4.6 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-agent" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 14h.01M15 14h.01M2 13v3M22 13v3"/></symbol>
+    <symbol id="i-method" viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h7"/><circle cx="18" cy="17" r="3"/></symbol>
+    <symbol id="i-price" viewBox="0 0 24 24"><path d="M12 3 21 7v13H3V7z"/><circle cx="12" cy="9" r="1.6"/><path d="m7 16 10-4"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></symbol>
+    <symbol id="i-git" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h6"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.7-.8 1.2v.9M12 17h.01"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  </svg>
+
+  <aside class="side" aria-label="App">
+    <a class="wordmark" href="/" aria-label="Sellable home">
+      <svg class="wm-tag" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 58 16v44H6V16z" fill="none" stroke="#c6ff3d" stroke-width="5" stroke-linejoin="round"/><circle cx="32" cy="18" r="5" fill="none" stroke="#c6ff3d" stroke-width="4"/><path d="M14 46 50 32" stroke="#ff5a47" stroke-width="6"/></svg>
+      <span>SELLABLE</span>
+    </a>
+    <nav class="side-nav">
+      <a href="/dashboard" data-nav="dashboard" title="Dashboard"><svg><use href="#i-dash"/></svg><span class="lbl">Dashboard</span></a>
+      <a href="/check" data-nav="check" title="Check a token"><svg><use href="#i-check"/></svg><span class="lbl">Check a token</span></a>
+      <a href="/board" data-nav="board" title="Reality board"><svg><use href="#i-board"/></svg><span class="lbl">Reality board</span></a>
+      <a href="/watchlist" data-nav="watchlist" title="Watchlist"><svg><use href="#i-watch"/></svg><span class="lbl">Watchlist</span></a>
+      <a href="/proof" data-nav="proof" title="Proof (on-chain verdicts)"><svg><use href="#i-proof"/></svg><span class="lbl">Proof <small>on-chain verdicts</small></span></a>
+      <a href="/agents" data-nav="agents" title="For AI agents"><svg><use href="#i-agent"/></svg><span class="lbl">For AI agents</span></a>
+      <a href="/methodology" data-nav="methodology" title="Methodology"><svg><use href="#i-method"/></svg><span class="lbl">Methodology</span></a>
+      <a href="/pricing" data-nav="pricing" title="Pricing"><svg><use href="#i-price"/></svg><span class="lbl">Pricing</span></a>
+    </nav>
+    <div class="side-bottom">
+      <div class="wallet-slot side-wallet"></div>
+      <a href="https://github.com/GodlyDeveloper1/sellable" target="_blank" rel="noopener" title="Docs / GitHub"><svg><use href="#i-git"/></svg><span class="lbl">Docs / GitHub</span></a>
+      <a href="/faq" title="Help / FAQ"><svg><use href="#i-help"/></svg><span class="lbl">Help / FAQ</span></a>
+      <a href="https://x.com/DiagurenDev" target="_blank" rel="noopener" title="X @DiagurenDev"><svg><use href="#i-x"/></svg><span class="lbl">@DiagurenDev</span></a>
+    </div>
+  </aside>
+
+  <header class="apphead">
+    <a class="wordmark" href="/" aria-label="Sellable home">
+      <svg class="wm-tag" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 58 16v44H6V16z" fill="none" stroke="#c6ff3d" stroke-width="5" stroke-linejoin="round"/><circle cx="32" cy="18" r="5" fill="none" stroke="#c6ff3d" stroke-width="4"/><path d="M14 46 50 32" stroke="#ff5a47" stroke-width="6"/></svg>
+      <span>SELLABLE</span>
+    </a>
+    <div class="wallet-slot head-wallet"></div>
+  </header>
+
+  <nav class="tabbar" aria-label="App">
+    <a href="/dashboard" data-nav="dashboard"><svg><use href="#i-dash"/></svg><span>Dashboard</span></a>
+    <a href="/check" data-nav="check"><svg><use href="#i-check"/></svg><span>Check</span></a>
+    <a href="/board" data-nav="board"><svg><use href="#i-board"/></svg><span>Board</span></a>
+    <a href="/proof" data-nav="proof"><svg><use href="#i-proof"/></svg><span>Proof</span></a>
+    <button type="button" id="moreBtn" aria-expanded="false" aria-controls="moreSheet"><svg><use href="#i-more"/></svg><span>More</span></button>
+  </nav>
+  <div class="sheet-back" id="sheetBack" hidden></div>
+  <div class="sheet" id="moreSheet" aria-hidden="true">
+    <i class="sheet-grip"></i>
+    <a href="/watchlist" data-nav="watchlist"><svg><use href="#i-watch"/></svg>Watchlist</a>
+    <a href="/agents" data-nav="agents"><svg><use href="#i-agent"/></svg>For AI agents</a>
+    <a href="/methodology"><svg><use href="#i-method"/></svg>Methodology</a>
+    <a href="/pricing"><svg><use href="#i-price"/></svg>Pricing</a>
+    <a href="/faq"><svg><use href="#i-help"/></svg>Help / FAQ</a>
+    <a href="https://github.com/GodlyDeveloper1/sellable" target="_blank" rel="noopener"><svg><use href="#i-git"/></svg>Docs / GitHub</a>
+    <a href="https://x.com/DiagurenDev" target="_blank" rel="noopener"><svg><use href="#i-x"/></svg>X @DiagurenDev</a>
+    <a href="/"><svg><use href="#i-home"/></svg>Sellable home</a>
+    <div class="wallet-slot sheet-wallet"></div>
+  </div>
+
+  <div class="picker" id="picker" role="dialog" aria-modal="true" aria-labelledby="pickerTitle" hidden>
+    <div class="picker-card">
+      <div class="picker-head"><h3 id="pickerTitle">Connect a Solana wallet</h3><button class="x" data-close aria-label="Close">×</button></div>
+      <p class="picker-note">Read-only on the dashboard. Signing only happens when you choose to stamp a verdict on Solana. Sellable never sees your keys.</p>
+      <ul class="picker-list" id="pickerList"></ul>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>

@@ -81,21 +81,32 @@ function shell() {
     const h = document.documentElement;
     $('#progress').style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100 + '%';
     const y = scrollY;
-    nav.classList.toggle('hide', y > lastY && y > 300 && !document.body.classList.contains('menu-open'));
+    nav?.classList.toggle('hide', y > lastY && y > 300 && !document.body.classList.contains('menu-open'));
     lastY = y;
   }, { passive: true });
 
-  $('#burger').onclick = () => {
+  if ($('#burger')) $('#burger').onclick = () => {
     const open = document.body.classList.toggle('menu-open');
     $('#burger').setAttribute('aria-expanded', open);
     $('#menu').setAttribute('aria-hidden', !open);
   };
   const drop = $('.drop');
-  $('.drop-btn').onclick = () => {
-    const o = drop.classList.toggle('open');
-    $('.drop-btn').setAttribute('aria-expanded', o);
-  };
-  document.addEventListener('click', (e) => { if (!drop.contains(e.target)) drop.classList.remove('open'); });
+  if (drop) {
+    $('.drop-btn').onclick = () => {
+      const o = drop.classList.toggle('open');
+      $('.drop-btn').setAttribute('aria-expanded', o);
+    };
+    document.addEventListener('click', (e) => { if (!drop.contains(e.target)) drop.classList.remove('open'); });
+  }
+
+  // app: "More" sheet on phones
+  const sheet = $('#moreSheet'), back = $('#sheetBack'), more = $('#moreBtn');
+  if (sheet) {
+    const set = (o) => { sheet.classList.toggle('open', o); back.hidden = !o; more.setAttribute('aria-expanded', o); sheet.setAttribute('aria-hidden', !o); };
+    more.onclick = () => set(!sheet.classList.contains('open'));
+    back.onclick = () => set(false);
+    addEventListener('keydown', (e) => e.key === 'Escape' && set(false));
+  }
 
   // curtain wipe on internal navigation
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -154,11 +165,27 @@ function shell() {
 let walletMod = null;
 const loadWallet = async () => (walletMod ||= await import('./wallet.js'));
 
+export const short = (a) => a.slice(0, 4) + '…' + a.slice(-4);
 function setWalletBtn(w) {
   const b = $('#walletBtn');
-  b.textContent = w ? w.address.slice(0, 4) + '…' + w.address.slice(-4) : 'Connect wallet';
-  b.classList.toggle('on', !!w);
+  if (b) { b.textContent = w ? short(w.address) : 'Connect wallet'; b.classList.toggle('on', !!w); }
+  $$('.wallet-slot').forEach((el) => (el.innerHTML = w
+    ? `<span class="wdot"></span><span class="wtext"><b>${short(w.address)}</b><small>${esc(w.name)} · Solana mainnet</small></span><button class="linkbtn" data-disconnect>Disconnect</button>`
+    : `<button class="btn sm" data-connect>Connect wallet</button>`));
+  dispatchEvent(new CustomEvent('wallet:change', { detail: w || null }));
 }
+
+// connect from the app shell: after connecting, go to the dashboard
+async function connectFlow() {
+  try {
+    await openPicker();
+    if (document.body.dataset.page !== 'dashboard') location.href = '/dashboard';
+  } catch {}
+}
+document.addEventListener('click', async (e) => {
+  if (e.target.closest('[data-connect]')) connectFlow();
+  if (e.target.closest('[data-disconnect]')) { const m = await loadWallet(); await m.disconnect(); setWalletBtn(null); }
+});
 
 export function openPicker() {
   return new Promise(async (resolve, reject) => {
@@ -250,7 +277,8 @@ export function boot() {
   splitWords();
   shell();
   watch();
-  $('#walletBtn').onclick = () => openPicker().catch(() => {});
+  if ($('#walletBtn')) $('#walletBtn').onclick = connectFlow;
+  setWalletBtn(null);
   // quietly restore a wallet the user already approved (no popup)
   (async () => {
     let id; try { id = localStorage.getItem('sellable.wallet'); } catch {}

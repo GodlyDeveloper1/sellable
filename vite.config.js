@@ -16,9 +16,10 @@ function shell() {
     name: 'sellable-shell',
     transformIndexHtml(html) {
       const page = (html.match(/data-page="([^"]+)"/) || [])[1] || '';
+      const app = /data-shell="app"/.test(html); // app pages get the sidebar / tab bar shell
       return html
-        .replace('<!--@nav-->', part('nav').replace(`data-nav="${page}"`, `data-nav="${page}" aria-current="page"`))
-        .replace('<!--@foot-->', part('foot'))
+        .replace('<!--@nav-->', part(app ? 'app-nav' : 'nav').replaceAll(`data-nav="${page}"`, `data-nav="${page}" aria-current="page"`))
+        .replace('<!--@foot-->', part(app ? 'app-foot' : 'foot'))
         .replace('<!--@head-->', part('head'))
         .replaceAll('%SITE%', SITE);
     },
