@@ -1,19 +1,23 @@
 import './style.css';
 import './site.css';
 import './theme.css';
+import './app.css';
 import { $, $$, esc, usd, full, pct, api, boot, countUp, solscan, CONFIG, configReady } from './core.js';
 import { getBoard, rows, totalsLine, ticker, initBoard } from './board.js';
+import './watch.js';
 
 boot();
 const page = document.body.dataset.page;
 
 /* ---------- 3D scenes ---------- */
 let heroScene = null, pendingRatio = null;
-const scenes = $$('[data-3d]');
+// phones: skip the decorative page-hero scenes and run a lighter hero scene
+const small = innerWidth < 761;
+const scenes = $$('[data-3d]').filter((el) => !(small && el.dataset['3d'] === 'mini'));
 if (scenes.length) {
   const start = () => import('./scene3d.js').then((m) => scenes.forEach((el) => {
     try {
-      const s = m.mount(el, { mode: el.dataset['3d'] });
+      const s = m.mount(el, { mode: el.dataset['3d'], lite: small });
       if (el.dataset['3d'] === 'hero') { heroScene = s; if (pendingRatio != null) s.set(pendingRatio); }
     } catch { el.remove(); }
   }));
@@ -154,6 +158,8 @@ const routes = {
   check: () => import('./scan.js').then((m) => m.initCheck()),
   board: initBoard,
   proof,
+  dashboard: () => import('./dashboard.js').then((m) => m.initDashboard()),
+  watchlist: () => import('./watchlist.js').then((m) => m.initWatchlist()),
   agents: originize,
   teams,
   methodology,

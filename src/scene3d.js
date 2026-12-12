@@ -26,10 +26,10 @@ function cloud(n, rMin, rMax, color, size) {
   return new THREE.Points(g, new THREE.PointsMaterial({ color, size, sizeAttenuation: true, transparent: true, opacity: 0.9, depthWrite: false }));
 }
 
-export function mount(el, { mode = 'hero' } = {}) {
+export function mount(el, { mode = 'hero', lite = false } = {}) {
   const hero = mode === 'hero';
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const renderer = new THREE.WebGLRenderer({ antialias: !lite, alpha: true, powerPreference: lite ? 'low-power' : 'high-performance' });
+  renderer.setPixelRatio(lite ? 1 : Math.min(devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   el.appendChild(renderer.domElement);
 
@@ -59,7 +59,7 @@ export function mount(el, { mode = 'hero' } = {}) {
   rig.add(tag);
 
   // displayed (grey shell) vs sellable (lime core)
-  const shell = cloud(hero ? 3200 : 1100, 2.3, 3.7, GREY, 0.05);
+  const shell = cloud(lite ? 900 : hero ? 3200 : 1100, 2.3, 3.7, GREY, lite ? 0.07 : 0.05);
   rig.add(shell);
   let core = cloud(60, 0.2, 1.0, ACC, 0.06);
   rig.add(core);
